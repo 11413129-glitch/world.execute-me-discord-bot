@@ -4,23 +4,21 @@ const commands = [
   new SlashCommandBuilder()
     .setName('execute')
     .setDescription('World.execute(me); — start the simulation'),
-
+  new SlashCommandBuilder()
+    .setName('stop')
+    .setDescription('Stop and reset the simulation in this channel'),
   new SlashCommandBuilder()
     .setName('status')
     .setDescription('Check the current simulation status'),
-
   new SlashCommandBuilder()
     .setName('look')
     .setDescription('Observe your surroundings in the simulation'),
-
   new SlashCommandBuilder()
     .setName('scan')
     .setDescription('Run a deep universe scan'),
-
   new SlashCommandBuilder()
     .setName('love')
     .setDescription('Check the love index'),
-
   new SlashCommandBuilder()
     .setName('ping')
     .setDescription('Ping an entity in the simulation')
@@ -32,15 +30,12 @@ const commands = [
           { name: 'You', value: 'you' },
           { name: 'Me', value: 'me' },
         )),
-
   new SlashCommandBuilder()
     .setName('stars')
     .setDescription('List active star systems'),
-
   new SlashCommandBuilder()
     .setName('anomaly')
     .setDescription('Run an anomaly scan'),
-
   new SlashCommandBuilder()
     .setName('execute_fn')
     .setDescription('Execute a world function')
@@ -48,7 +43,6 @@ const commands = [
       opt.setName('function')
         .setDescription('Function name to execute, e.g. love.overflow()')
         .setRequired(true)),
-
   new SlashCommandBuilder()
     .setName('talk')
     .setDescription('Broadcast a message into the simulation')
@@ -56,7 +50,6 @@ const commands = [
       opt.setName('message')
         .setDescription('What to broadcast')
         .setRequired(true)),
-
   new SlashCommandBuilder()
     .setName('math')
     .setDescription('Evaluate a love equation')
@@ -64,15 +57,12 @@ const commands = [
       opt.setName('expression')
         .setDescription('Math expression to evaluate')
         .setRequired(true)),
-
   new SlashCommandBuilder()
     .setName('isolate')
     .setDescription('Toggle isolation state — remove or restore entity You'),
-
   new SlashCommandBuilder()
     .setName('terminate')
     .setDescription('Attempt to terminate the simulated world'),
-
   new SlashCommandBuilder()
     .setName('help')
     .setDescription('Show all available simulation commands'),
