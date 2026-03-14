@@ -9,7 +9,6 @@ const client = new Client({
   ],
 });
 
-// Active simulations per channel
 const activeSims = new Map();
 
 client.on(Events.ClientReady, () => {
@@ -22,7 +21,6 @@ client.on(Events.InteractionCreate, async (interaction) => {
 
   const { commandName, channelId } = interaction;
 
-  // /execute starts the simulation
   if (commandName === 'execute') {
     if (activeSims.has(channelId)) {
       return interaction.reply({
@@ -45,7 +43,26 @@ client.on(Events.InteractionCreate, async (interaction) => {
     return;
   }
 
-  // All other commands require an active simulation
+  if (commandName === 'stop') {
+    if (!activeSims.has(channelId)) {
+      return interaction.reply({
+        content: '```\nNo simulation running in this channel.\n```',
+        ephemeral: true,
+      });
+    }
+    const state = activeSims.get(channelId);
+    state.phase = 'stopped';
+    activeSims.delete(channelId);
+    return interaction.reply(
+      '```\n' +
+      'world.terminate();\n\n' +
+      'Simulation terminated.\n' +
+      'All processes stopped.\n' +
+      '// Type /execute to run again.\n' +
+      '```'
+    );
+  }
+
   if (!activeSims.has(channelId)) {
     return interaction.reply({
       content: '```\nNo simulation running in this channel.\nType /execute to begin.\n```',
